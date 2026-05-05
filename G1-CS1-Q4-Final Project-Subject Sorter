@@ -1,1 +1,23 @@
+#Project Title: Subject-Sorter
+#Members: Babatogon, Nemis, Alburo
+#Description: Kamo na add
 
+def organize_files():
+
+    subjects = {
+        "Mathematics": ["mathematics", "math"],
+        "Integrated Science": ["science", "is, "integratedscience", "integrated"],
+        "English": ["eng", "english"],
+        "Social Science": ["socsci", "socialscience", "ss", "social"],
+        "Filipino": ["fil", "filipino", "fili"],
+        "Values Education": ["valed", "ve", "values"],
+        "Computer Science": ["cs", "comsci", "computerscience", "computer"],
+        "PEHM": ["health", "music", "pe", "physicaleducation"],
+        "Adtech: [ "adtech", "Adt"],
+
+    for subject, keywords in subjects.items()
+        if any(key in lower_name for key in keywords):
+            print(f"file '{test_file}' matches subject:{subject})
+            break
+
+organize_files()
