@@ -1,6 +1,6 @@
 #Project Title: Subject-Sorter
 #Members: Babatogon, Nemis, Alburo
-#Description: Kamo na add
+#Description: Sorts Subjects using keywords
 
 def organize_files():
 
