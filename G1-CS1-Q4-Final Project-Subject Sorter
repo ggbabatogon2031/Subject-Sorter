@@ -1,8 +1,24 @@
 #Project Title: Subject-Sorter
 #Members: Babatogon, Nemis, Alburo
-#Description: Kamo na add
+#Description: Creates a main folder, subfolders for each subject, and sorts files by subject keywords
 
 def organize_files():
+    print("----- SUBJECT SORTER -----")
+    path = input("Input folder path to organize: ").strip()
+
+    if not os.path.exists(path):
+        print("Path does not exist.")
+        return
+
+    # Prevents the script from running accidentally before the user is ready
+    while True: 
+        confirm = input("Type 'start' to start: ").lower().strip()
+        if confirm == 'start': break
+        print(f"'{confirm}' is invalid. Type 'start'.")
+
+    # Defines the main container folder to keep the directory clean
+    main_folder = os.path.join(path, "Organized Files")
+    os.makedirs(main_folder, exist_ok=True)
 
     subjects = {
         "Mathematics": ["mathematics", "math"],
@@ -11,21 +27,38 @@ def organize_files():
         "Social Science": ["socsci", "socialscience", "ss", "social"],
         "Filipino": ["fil", "filipino", "fili"],
         "Values Education": ["valed", "ve", "values"],
-        "Computer Science": ["cs", "comsci", "computerscience", "computer"],
+        "Computer Science": ["cs", "comsci", "computerscience"],
         "PEHM": ["health", "music", "pe", "physicaleducation"],
-        "Adtech: [ "adtech", "Adt"],
+        "Adtech: [ "adtech", "adt"]
+    }
 
- for filename in os.listdir(path):
-    file_path = os.path.join(path, filename)
+    # Creates all subject subfolders and an 'Uncategorized' folder before moving files
+    for sub in subjects: os.makedirs(os.path.join(main_folder, sub), exist_ok=True)
+    uncat_path = os.path.join(main_folder, "Uncategorized")
+    os.makedirs(uncat_path, exist_ok=True)
 
-if os.path.isdir(file_path) or filename == "Subject_Sorter.py":
-    continue
+    moved_count = 0
+    for filename in os.listdir(path):
+        file_path = os.path.join(path, filename)
+        if os.path.isdir(file_path) or filename.endswith(".exe"):         # Skip directories and executable files to avoid moving the program itself
+            continue
 
-    for subject, keywords in subjects.items()
-        if any(key in lower_name for key in keywords):
-        target_folder = os.path.join(path, subject)
-        os.makedirs(target_folder, exist_ok=True)
-        shutil.move(file_path, os.path.join(target_folder, filename))
-        print(f"Moved {filename} to {subject}")
-        break
-organize_files()
+    lower_name = filename.lower()                                         # Prepare filename for matching by converting to lowercase
+    found = False
+    for subject, keywords in subjects.items():                            # Check if the filename contains any keywords from our subject list
+            if any(key in lower_name for key in keywords):
+                shutil.move(file_path, os.path.join(main_folder, subject, filename))
+                found = True
+                moved_count += 1
+                break
+        
+        if not found:
+            shutil.move(file_path, os.path.join(uncat_path, filename))
+            moved_count += 1
+
+    print(f"\n{moved_count} files organized!")
+    input("Press Enter to close.")
+
+# Entry point
+if __name__ == "__main__":
+    organize_files()
