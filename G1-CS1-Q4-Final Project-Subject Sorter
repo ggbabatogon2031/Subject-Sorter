@@ -15,9 +15,17 @@ def organize_files():
         "PEHM": ["health", "music", "pe", "physicaleducation"],
         "Adtech: [ "adtech", "Adt"],
 
+ for filename in os.listdir(path):
+    file_path = os.path.join(path, filename)
+
+if os.path.isdir(file_path) or filename == "Subject_Sorter.py":
+    continue
+
     for subject, keywords in subjects.items()
         if any(key in lower_name for key in keywords):
-            print(f"file '{test_file}' matches subject:{subject})
-            break
-
+        target_folder = os.path.join(path, subject)
+        os.makedirs(target_folder, exist_ok=True)
+        shutil.move(file_path, os.path.join(target_folder, filename))
+        print(f"Moved {filename} to {subject}")
+        break
 organize_files()
